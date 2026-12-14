@@ -3,72 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>❤️ 9 Meses y Rumbo al Matrimonio ❤️</title>
+    <title>🎄 13 Meses Juntos y Rumbo al Altar 💍</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         body {
             margin: 0; padding: 0;
             overflow-x: hidden; overflow-y: auto;
-            background: linear-gradient(to top, #e65c00 0%, #a83279 50%, #2b1055 100%);
+            background: linear-gradient(to bottom, #14281d 0%, #5c162e 55%, #8a2be2 100%);
             background-attachment: fixed;
             font-family: 'Georgia', serif; color: white;
             display: flex; flex-direction: column; align-items: center;
             min-height: 100vh; padding: 30px 0;
         }
 
-        .content { position: relative; z-index: 2; text-align: center; width: 90%; max-width: 600px; }
-        
-        .dedicatoria-box {
-            background: rgba(0, 0, 0, 0.6); padding: 25px;
-            border-radius: 40px; border: 2px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+        .content { position: relative; z-index: 2; text-align: center; width: 90%; max-width: 620px; }
 
-        .action-button {
-            display: inline-block; margin-top: 20px; padding: 14px 25px;
-            background: linear-gradient(135deg, #ff4081, #ff6f00); color: white; text-decoration: none;
-            border-radius: 30px; font-weight: bold; font-size: 1rem;
-            transition: transform 0.3s, box-shadow 0.3s; border: 2px solid white;
-            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        h1 { font-size: 1.8rem; text-shadow: 0 3px 10px rgba(0,0,0,0.4); margin-bottom: 15px; }
+
+        .dedicatoria-box {
+            background: rgba(0, 0, 0, 0.62); padding: 25px;
+            border-radius: 35px; border: 2px solid rgba(255, 215, 0, 0.25);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
         }
-        .action-button:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(255, 64, 129, 0.6); }
 
         .youtube-link {
-            display: inline-block; margin-top: 15px; padding: 10px 20px;
-            background: #ff0000; color: white; text-decoration: none;
+            display: inline-block; margin-top: 12px; padding: 10px 20px;
+            background: #e11d48; color: white; text-decoration: none;
             border-radius: 25px; font-weight: bold; font-size: 0.9rem;
-            transition: transform 0.3s; border: 2px solid white;
+            transition: transform 0.25s, background 0.25s; border: 2px solid #ffd700;
         }
-        .youtube-link:hover { transform: scale(1.1); background: #c00000; }
+        .youtube-link:hover { transform: scale(1.06); background: #be123c; }
+
+        .tarjetas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .vale-card {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.18), rgba(255, 64, 129, 0.22));
+            border: 1.5px dashed rgba(255, 215, 0, 0.7);
+            border-radius: 18px;
+            padding: 15px 12px;
+            cursor: pointer;
+            transition: transform 0.25s, background 0.25s;
+            min-height: 85px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .vale-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.14); }
+        .vale-card.abierta {
+            border-style: solid;
+            border-color: #4ade80;
+            background: rgba(20, 83, 45, 0.55);
+        }
+
+        .pista-box {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 22px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+        }
+
+        .pista-btn {
+            margin-top: 8px;
+            padding: 10px 18px;
+            border-radius: 22px;
+            border: 1.5px solid #fde047;
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: transform 0.25s;
+        }
+        .pista-btn:hover { transform: scale(1.05); }
+
+        .pista-secreta {
+            display: none;
+            margin-top: 12px;
+            font-size: 0.98rem;
+            color: #fef08a;
+            line-height: 1.5;
+        }
 
         .contador-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; margin-bottom: 20px; }
         .tiempo-item {
             background: rgba(255, 255, 255, 0.1); padding: 8px;
-            border-radius: 12px; min-width: 55px; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; min-width: 55px; border: 1px solid rgba(255,255,255,0.12);
         }
-        .numero { display: block; font-size: 1.1rem; font-weight: bold; color: #ffb3c1; }
-        h2 { font-size: 1.3rem; margin-top: 25px; color: #ffeb3b; }
+        .numero { display: block; font-size: 1.1rem; font-weight: bold; color: #ffd700; }
+        h2 { font-size: 1.25rem; margin-top: 24px; color: #ffeb3b; }
+
+        .copo {
+            position: fixed;
+            top: -15px;
+            color: rgba(255, 255, 255, 0.85);
+            pointer-events: none;
+            z-index: 1;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
     </style>
 </head>
 <body>
 
     <div class="content">
-        <h1>❤️ Feliz 9 Meses y Comprometidos ❤️</h1>
+        <h1>🎄 Feliz 13 Meses, Mi Amor 💍✨</h1>
 
         <div class="dedicatoria-box">
-            <p style="font-size: 1.05rem; line-height: 1.5;">
-                "Mi amor bello, ya son 9 meses desde que comenzó esta hermosa historia y un nuevo capítulo con nuestra promesa de matrimonio. Gracias por cada risa, cada momento compartido y por ser la persona con la que quiero construir toda mi vida. Para preparar nuestro próximo gran viaje juntos y nuestra luna de miel, necesito que respondas con calma la siguiente encuesta de películas. ¡Te amo con todo mi corazon mamita, Te Amo María Constanza! 💍✨"
+            <p style="font-size: 1.05rem; line-height: 1.55;">
+                "Mi vida bella, ya cumplimos 13 meses juntos —más de un año caminando de la mano, riendo, acompañándonos y soñando con nuestro matrimonio. Cerrar este ciclo en diciembre a tu lado y empezar un nuevo año rumbo a nuestro gran día es mi mayor regalo. ¡Te amo infinitamente, María Constanza! ❤️🎄"
             </p>
 
-            <a href="https://www.youtube.com/watch?v=AMTAQ-AJS4Y" target="_blank" class="youtube-link">
-                🎵 Haz clic aquí para nuestra canción
+            <a href="https://www.youtube.com/watch?v=sKoK3XnTd3g" target="_blank" class="youtube-link">
+                🎵 Escuchar nuestra canción
             </a>
 
-            <div style="margin-top: 20px;">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScTzobgnRtvzvQSltO-rZROK73d8hbcKRat6I-BZ4dE6GEqIQ/viewform?usp=publish-editor" target="_blank" class="action-button">
-                    🎬 Responder Encuesta Luna de Miel ✈️
-                </a>
+            <h2>🎁 Tus 3 Vales Navideños</h2>
+            <p style="font-size: 0.92rem; opacity: 0.9; margin-top: 0;">Toca cada tarjeta para descubrir tu sorpresa:</p>
+            <div class="tarjetas-grid">
+                <div class="vale-card" onclick="revelarVale(this, '🍿 Noche de Películas', 'Elegimos tus favoritas de romance o animación con algo rico para picar.')">
+                    <span style="font-size: 1.5rem;">❄️</span>
+                    <strong style="margin-top: 6px; font-size: 0.92rem;">Tarjeta 1</strong>
+                </div>
+                <div class="vale-card" onclick="revelarVale(this, '💆‍♀️ Modo Relajo Total', 'Un masaje y tarde sin apuros para descansar como te mereces.')">
+                    <span style="font-size: 1.5rem;">✨</span>
+                    <strong style="margin-top: 6px; font-size: 0.92rem;">Tarjeta 2</strong>
+                </div>
+                <div class="vale-card" onclick="revelarVale(this, '🍽️ Antojo Pendiente', 'Un gustito o comida especial que se te antoje este mes.')">
+                    <span style="font-size: 1.5rem;">🎄</span>
+                    <strong style="margin-top: 6px; font-size: 0.92rem;">Tarjeta 3</strong>
+                </div>
+            </div>
+
+            <div class="pista-box">
+                <div style="font-weight: bold; color: #7dd3fc;">🗿 Pista Encubierta de Aventura</div>
+                <div style="font-size: 0.92rem; margin-top: 4px;">Un lugar lejano en medio del océano, donde gigantes de piedra miran el horizonte y el cielo se tiñe de colores...</div>
+                <button class="pista-btn" onclick="mostrarPista()">Ver pista de Rapa Nui 🌊</button>
+                <div class="pista-secreta" id="pistaSecreta">
+                    "Entre volcanes dormidos, brisa marina y atardeceres inolvidables en <strong>Isla de Pascua</strong>... ¿será parte de nuestras próximas grandes aventuras?" 🗿🌅
+                </div>
             </div>
 
             <h2>Tiempo Juntitos</h2>
@@ -89,26 +172,57 @@
                 <div class="tiempo-item"><span class="numero" id="seg-b">0</span>Seg</div>
             </div>
 
-            <h2>Para nuestros 10 meses...</h2>
+            <h2>Para nuestros 14 meses...</h2>
             <div class="contador-container">
-                <div class="tiempo-item"><span class="numero" id="dias-10">0</span>Días</div>
-                <div class="tiempo-item"><span class="numero" id="horas-10">0</span>Hrs</div>
-                <div class="tiempo-item"><span class="numero" id="min-10">0</span>Min</div>
-                <div class="tiempo-item"><span class="numero" id="seg-10">0</span>Seg</div>
+                <div class="tiempo-item"><span class="numero" id="dias-14">0</span>Días</div>
+                <div class="tiempo-item"><span class="numero" id="horas-14">0</span>Hrs</div>
+                <div class="tiempo-item"><span class="numero" id="min-14">0</span>Min</div>
+                <div class="tiempo-item"><span class="numero" id="seg-14">0</span>Seg</div>
             </div>
         </div>
     </div>
 
     <script>
+        // --- TARJETAS SORPRESA ---
+        function revelarVale(elemento, titulo, detalle) {
+            if (!elemento.classList.contains('abierta')) {
+                elemento.classList.add('abierta');
+                confetti({ particleCount: 60, spread: 65, origin: { y: 0.7 } });
+            }
+            elemento.innerHTML = `<strong style="color:#fde047; font-size:0.95rem;">${titulo}</strong><span style="font-size:0.82rem; margin-top:6px; line-height:1.3;">${detalle}</span>`;
+        }
+
+        // --- PISTA ISLA DE PASCUA ---
+        function mostrarPista() {
+            const pista = document.getElementById('pistaSecreta');
+            pista.style.display = 'block';
+            confetti({ particleCount: 90, spread: 85, origin: { y: 0.75 }, colors: ['#38bdf8', '#fde047', '#ffffff'] });
+        }
+
+        // --- NIEVE SUAVE ---
+        function crearNieve() {
+            const simbolos = ['❄', '❅', '✦'];
+            for (let i = 0; i < 24; i++) {
+                const copo = document.createElement('div');
+                copo.className = 'copo';
+                copo.innerText = simbolos[i % simbolos.length];
+                copo.style.left = Math.random() * 100 + 'vw';
+                copo.style.fontSize = (Math.random() * 10 + 12) + 'px';
+                copo.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                copo.style.animationDelay = (Math.random() * 5) + 's';
+                document.body.appendChild(copo);
+            }
+        }
+        crearNieve();
+
         // --- RELOJES ---
         const fInicio = new Date('2025-11-15T00:00:00');
-        const fBoda = new Date('2027-07-15T00:00:00'); 
-        const fDiezMeses = new Date('2026-09-15T00:00:00'); 
+        const fBoda = new Date('2027-10-15T00:00:00');
+        const fCatorceMeses = new Date('2027-01-15T00:00:00');
 
         function updateClocks() {
             const ahora = new Date();
-            
-            // Calculo Tiempo Juntitos
+
             let diffJ = ahora - fInicio;
             const meses = Math.floor(diffJ / (1000 * 60 * 60 * 24 * 30.44));
             diffJ -= meses * (1000 * 60 * 60 * 24 * 30.44);
@@ -128,34 +242,34 @@
             document.getElementById('min-j').innerText = minJ;
             document.getElementById('seg-j').innerText = segJ;
 
-            // Calculo Futuros
             const calcFuturo = (target, idPrefix) => {
                 const diff = target - ahora;
-                if(diff <= 0) {
-                    document.getElementById('dias-'+idPrefix).innerText = 0;
-                    document.getElementById('horas-'+idPrefix).innerText = 0;
-                    document.getElementById('min-'+idPrefix).innerText = 0;
-                    document.getElementById('seg-'+idPrefix).innerText = 0;
+                if (diff <= 0) {
+                    document.getElementById('dias-' + idPrefix).innerText = 0;
+                    document.getElementById('horas-' + idPrefix).innerText = 0;
+                    document.getElementById('min-' + idPrefix).innerText = 0;
+                    document.getElementById('seg-' + idPrefix).innerText = 0;
                     return;
                 }
-                document.getElementById('dias-'+idPrefix).innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-                document.getElementById('horas-'+idPrefix).innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                document.getElementById('min-'+idPrefix).innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                document.getElementById('seg-'+idPrefix).innerText = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('dias-' + idPrefix).innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('horas-' + idPrefix).innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('min-' + idPrefix).innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seg-' + idPrefix).innerText = Math.floor((diff % (1000 * 60)) / 1000);
             };
 
             calcFuturo(fBoda, 'b');
-            calcFuturo(fDiezMeses, '10');
+            calcFuturo(fCatorceMeses, '14');
         }
+        updateClocks();
         setInterval(updateClocks, 1000);
 
-        // --- CONFETI AL ABRIR LA PÁGINA ---
+        // --- CONFETI AL ABRIR ---
         window.onload = function() {
             confetti({
-                particleCount: 200,
-                spread: 120,
+                particleCount: 180,
+                spread: 110,
                 origin: { y: 0.5 },
-                colors: ['#ff4081', '#ffeb3b', '#ffffff', '#a83279']
+                colors: ['#ff4081', '#ffd700', '#4ade80', '#ffffff']
             });
         };
     </script>
